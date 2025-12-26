@@ -36,13 +36,14 @@ class Cuerpo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("Welcome")),
+      
+      appBar: AppBar(title: Text("Pantalla Principal")),
 
       body: Center(
         child: Column(
           children: [
         
-            Text("Prueba 2", style: TextStyle(fontSize: 30),textAlign: TextAlign.center),
+            //Text("Prueba 2", style: TextStyle(fontSize: 30),textAlign: TextAlign.center),
             Text(""),
         
             Text("Desarrollado por: Abner Salazar", style: TextStyle(fontSize: 20),textAlign: TextAlign.center),

@@ -51,7 +51,7 @@ Widget formularioLogin(context) {
 
         ElevatedButton(
           onPressed: () => iniciarFire(correo, contrasenia, context),
-          child: Text("Registrarse"),
+          child: Text("Iniciar sesión"),
         ),
       ],
     ),

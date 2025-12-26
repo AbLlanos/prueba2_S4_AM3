@@ -7,10 +7,7 @@ class Comentariosscreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-
-      appBar: AppBar(
-        title: Text("Comentario"),
-      ),
+      appBar: AppBar(title: Text("Comentario")),
 
       drawer: Drawer(
         child: ListView(
@@ -34,7 +31,7 @@ class Comentariosscreen extends StatelessWidget {
         ),
       ),
 
-      body: formularioComentario( context),
+      body: formularioComentario(context),
     );
   }
 }
@@ -85,21 +82,37 @@ Widget formularioComentario(context) {
         ),
         Text(""),
 
-        ElevatedButton(onPressed: () => guardarComentaio(idcomentario, serie, comentario, context), child: Text("Guardar comentario")),
+        ElevatedButton(
+          onPressed: () =>
+              guardarComentaio(idcomentario, serie, comentario, context),
+          child: Text("Guardar comentario"),
+        ),
       ],
     ),
   );
 }
 
-Future<void> guardarComentaio(
-  id, 
-  serie, 
-  comentario, 
-  context) async {
-  DatabaseReference ref = FirebaseDatabase.instance.ref("comentarios/${id.text}");
+Future<void> guardarComentaio(id, serie, comentario, context) async {
+  DatabaseReference ref = FirebaseDatabase.instance.ref(
+    "comentarios/${id.text}",
+  );
 
-  await ref.set({
-    "serie": serie.text,
-    "comentario": comentario.text,
-  });
+  await ref.set({"serie": serie.text, "comentario": comentario.text});
+
+  showDialog(
+    context: context,
+    builder: (context) {
+      return AlertDialog(
+        title: Text("Listo"),
+        content: Text("Comentario guardado"),
+
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text("OK"),
+          ),
+        ],
+      );
+    },
+  );
 }
